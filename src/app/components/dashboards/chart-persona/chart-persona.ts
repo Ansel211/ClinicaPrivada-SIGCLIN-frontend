@@ -151,8 +151,8 @@ export class ChartPersona implements OnInit {
         const conteo: { [esp: string]: number } = {};
         for (const c of citas) {
           if (c.estado && c.estado.toLowerCase() === 'cancelada') continue;
-          const esp = c.medico?.especialidad || 'General';
-          conteo[esp] = (conteo[esp] || 0) + 1;
+          const esp = c.medico?.especialidad || 'General'; //nombre de la especialidad del medico, si no tiene (general)
+          conteo[esp] = (conteo[esp] || 0) + 1;//cont de especialidades x citas
         }
 
         const especialidades = Object.keys(conteo);

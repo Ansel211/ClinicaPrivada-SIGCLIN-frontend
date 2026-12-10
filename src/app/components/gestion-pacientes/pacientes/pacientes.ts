@@ -20,7 +20,7 @@ export class PacientesComponent implements OnInit {
 
   listaPacientes = signal<any[]>([]);
 
-  // Filtros individuales por columna (estilo rúbrica de la profesora)
+  // Filtros individuales por columna
   filtro = signal({
     apellidoPaterno: '',
     apellidoMaterno: '',
