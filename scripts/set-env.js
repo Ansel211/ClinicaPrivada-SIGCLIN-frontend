@@ -9,7 +9,7 @@ const targetPath = './src/app/environments/environment.ts';
 //contenido del archivo que generara
 const envConfigFile = `export const environment = {
   production: ${process.env['PRODUCTION'] || 'false'},
-  url: '${process.env['BACKEND_URL'] || 'http://localhost:8080/api/v1'}'
+  url: '${process.env['BACKEND_URL'] || 'http://localhost:8080'}'
 };
 `;
 

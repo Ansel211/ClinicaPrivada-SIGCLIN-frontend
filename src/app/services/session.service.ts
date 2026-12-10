@@ -10,7 +10,8 @@ export class SessionService {
     const token = localStorage.getItem('user_token');
 
     if (token) {
-    const base64Payload = token.split('.')[1];
+    // El JWT usa base64url ('-' y '_'): atob solo acepta base64 estándar
+    const base64Payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
      const decodedTokenString = decodeURIComponent(
      atob(base64Payload)
     .split('')

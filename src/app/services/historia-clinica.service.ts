@@ -8,7 +8,7 @@ import { environment } from '../environments/environment';
 })
 export class HistoriaClinicaService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.url}/historias-clinicas`;
+  private apiUrl = `${environment.url}/clinica/historias-clinicas`;
 
   listarTodas(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);

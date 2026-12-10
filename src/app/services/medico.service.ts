@@ -17,6 +17,6 @@ export class MedicoService {
   private http = inject(HttpClient);
 
   listarMedicos(): Observable<Medico[]> {
-    return this.http.get<Medico[]>(`${environment.url}/medicos`);
+    return this.http.get<Medico[]>(`${environment.url}/medico/all`);
   }
 }

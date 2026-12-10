@@ -46,19 +46,19 @@ export class CitaService {
   private http = inject(HttpClient);
 
   listarCitas(): Observable<any[]> {
-    return this.http.get<any[]>(`${environment.url}/citas`);
+    return this.http.get<any[]>(`${environment.url}/cita/all`);
   }
 
   registrarCita(payload: CitaRequest): Observable<any> {
-    return this.http.post<any>(`${environment.url}/citas`, payload);
+    return this.http.post<any>(`${environment.url}/cita/create`, payload);
   }
 
   getNCitasXMedico(): Observable<NCitasXMedico[]> {
-    return this.http.get<NCitasXMedico[]>(`${environment.url}/citas/NCitasXMedico`);
+    return this.http.get<NCitasXMedico[]>(`${environment.url}/cita/NCitasXMedico`);
   }
 
   getCitasPorFecha(): Observable<CitasPorFecha[]> {
-    return this.http.get<CitasPorFecha[]>(`${environment.url}/citas/CitasPorFecha`);
+    return this.http.get<CitasPorFecha[]>(`${environment.url}/cita/CitasPorFecha`);
   }
 
   // Metodo para obtener las citas del calendario (con filtros opcionales)
@@ -68,20 +68,16 @@ export class CitaService {
     if (fechaInicio) params.fechaInicio = fechaInicio;
     if (fechaFin) params.fechaFin = fechaFin;
 
-    return this.http.get<any[]>(`${environment.url}/citas/calendario`, { params });
-  }
-  
-  obtenerHorasOcupadas(idMedico: number, fecha: string): Observable<string[]> {
-  return this.http.get<string[]>(`${environment.url}/citas/ocupadas/${idMedico}/${fecha}`);
+    return this.http.get<any[]>(`${environment.url}/cita/calendario`, { params });
   }
 
   obtenerCuposLibres(idMedico: number, fecha: string, duracionMinutos: number): Observable<string[]> {
-  return this.http.get<string[]>(`${environment.url}/citas/cupos-libres?idMedico=${idMedico}&fecha=${fecha}&duracionMinutos=${duracionMinutos}`);
+  return this.http.get<string[]>(`${environment.url}/cita/cupos-libres?idMedico=${idMedico}&fecha=${fecha}&duracionMinutos=${duracionMinutos}`);
   }
 
   obtenerAgendaSemanal(idMedico: number, fechaInicio: string, fechaFin: string): Observable<AgendaSemanalResponse> {
     return this.http.get<AgendaSemanalResponse>(
-      `${environment.url}/citas/agenda-semanal?idMedico=${idMedico}&fechaInicio=${fechaInicio}&fechaFin=${fechaFin}`
+      `${environment.url}/cita/agenda-semanal?idMedico=${idMedico}&fechaInicio=${fechaInicio}&fechaFin=${fechaFin}`
     );
   }
 

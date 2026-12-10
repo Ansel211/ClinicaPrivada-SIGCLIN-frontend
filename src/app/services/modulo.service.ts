@@ -12,10 +12,10 @@ export class ModuloService {
   private http = inject(HttpClient);
 
   listarModulos(): Observable<Modulo[]> {
-    return this.http.get<Modulo[]>(`${environment.url}/modulos`);
+    return this.http.get<Modulo[]>(`${environment.url}/auth/modulos`);
   }
 
   registrarModulo(modulo: Modulo): Observable<Modulo> {
-    return this.http.post<Modulo>(`${environment.url}/modulos`, modulo);
+    return this.http.post<Modulo>(`${environment.url}/auth/modulos`, modulo);
   }
 }

@@ -9,7 +9,7 @@ import { environment } from '../environments/environment';
 })
 export class RolService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.url}/roles`;
+  private apiUrl = `${environment.url}/auth/roles`;
 
   getRoles(): Observable<Rol[]> {
     return this.http.get<Rol[]>(this.apiUrl);

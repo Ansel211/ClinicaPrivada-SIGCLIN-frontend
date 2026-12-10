@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  url: 'https://clinicaprivada-sigclin-backend.onrender.com/api/v1'
+  url: 'http://localhost:8080'
 };

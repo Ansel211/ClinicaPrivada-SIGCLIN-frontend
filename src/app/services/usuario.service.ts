@@ -38,7 +38,7 @@ export interface UsuarioPayload {
 })
 export class UsuarioService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.url}/usuarios`;
+  private apiUrl = `${environment.url}/auth/usuarios`;
 
   getUsuarios(): Observable<Usuario[]> {
     return this.http.get<Usuario[]>(this.apiUrl);

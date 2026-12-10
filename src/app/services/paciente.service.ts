@@ -10,19 +10,19 @@ export class PacienteService {
   private http = inject(HttpClient);
 
   listarPacientes(): Observable<any[]> {
-    return this.http.get<any[]>(`${environment.url}/pacientes`);
+    return this.http.get<any[]>(`${environment.url}/paciente/all`);
   }
 
   registrarPaciente(paciente: any): Observable<any> {
-    return this.http.post<any>(`${environment.url}/pacientes`, paciente);
+    return this.http.post<any>(`${environment.url}/paciente/create`, paciente);
   }
-  
+
   actualizarPaciente(id: number, paciente: any): Observable<any> {
-    return this.http.put<any>(`${environment.url}/pacientes/${id}`, paciente);
+    return this.http.put<any>(`${environment.url}/paciente/${id}`, paciente);
   }
 
   eliminarPaciente(id: number): Observable<any> {
-  return this.http.delete<any>(`${environment.url}/pacientes/${id}`);
+  return this.http.delete<any>(`${environment.url}/paciente/${id}`);
   }
 
 }

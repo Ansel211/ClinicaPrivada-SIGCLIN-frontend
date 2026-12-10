@@ -8,7 +8,7 @@ import { environment } from '../environments/environment';
 })
 export class RecetaService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.url}/recetas`;
+  private apiUrl = `${environment.url}/clinica/recetas`;
 
   listarTodas(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
