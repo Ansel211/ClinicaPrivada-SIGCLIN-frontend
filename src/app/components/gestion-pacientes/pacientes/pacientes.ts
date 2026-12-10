@@ -4,6 +4,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { PacienteService } from '../../../services/paciente.service';
 import { ToastService } from '../../../services/toast.service';
 import { RegexConstants, REGEX_PATTERNS } from '../../../util/constant';
+import { mensajeDeError } from '../../../util/http-error';
 
 @Component({
   selector: 'app-pacientes',
@@ -173,7 +174,7 @@ export class PacientesComponent implements OnInit {
         },
         error: (err: any) => {
           console.error('Error al actualizar paciente', err);
-          this.toastService.show('Error al actualizar el paciente', 'danger');
+          this.toastService.show(mensajeDeError(err, 'Error al actualizar el paciente'), 'danger');
         }
       });
     } else {
@@ -185,7 +186,7 @@ export class PacientesComponent implements OnInit {
         },
         error: (err: any) => {
           console.error('Error al registrar paciente', err);
-          this.toastService.show('Error al registrar el paciente', 'danger');
+          this.toastService.show(mensajeDeError(err, 'Error al registrar el paciente'), 'danger');
         }
       });
     }
@@ -206,8 +207,7 @@ export class PacientesComponent implements OnInit {
       },
       error: (err: any) => {
         console.error('Error al eliminar paciente', err);
-        const msg = typeof err.error === 'string' ? err.error : 'No se pudo eliminar el paciente';
-        this.toastService.show(msg, 'danger');
+        this.toastService.show(mensajeDeError(err, 'No se pudo eliminar el paciente'), 'danger');
       }
     });
   }

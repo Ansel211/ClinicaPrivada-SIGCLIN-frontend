@@ -9,6 +9,7 @@ import {
 import { MedicoService } from '../../../services/medico.service';
 import { ToastService } from '../../../services/toast.service';
 import { PacienteService } from '../../../services/paciente.service';
+import { mensajeDeError } from '../../../util/http-error';
 
 interface DiaColumna {
   diaSemana: number;   // 1=Lunes ... 7=Domingo
@@ -528,12 +529,7 @@ export class CitasComponent implements OnInit {
       },
       error: (err: any) => {
         console.error('Error al guardar la cita:', err);
-        const errorObj = err.error as any;
-        const mensaje =
-          typeof errorObj === 'string'
-            ? errorObj
-            : errorObj?.message || 'Error al guardar la cita';
-        this.toastService.show(mensaje, 'danger');
+        this.toastService.show(mensajeDeError(err, 'Error al guardar la cita'), 'danger');
       }
     });
   }

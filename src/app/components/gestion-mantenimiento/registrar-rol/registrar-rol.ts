@@ -6,6 +6,7 @@ import { ToastService } from '../../../services/toast.service';
 import { Rol } from '../../../model/rol';
 import { Modulo, ModuloService } from '../../../services/modulo.service';
 import { RegexConstants, REGEX_PATTERNS } from '../../../util/constant';
+import { mensajeDeError } from '../../../util/http-error';
 
 @Component({
   selector: 'app-registrar-rol',
@@ -111,7 +112,7 @@ export class RegistrarRolComponent implements OnInit {
           this.cargarRoles();
         },
         error: (err) => {
-          this.toastService.showError('Error al actualizar el rol.');
+          this.toastService.showError(mensajeDeError(err, 'Error al actualizar el rol.'));
           console.error('Error al actualizar el rol:', err);
         }
       });
@@ -123,7 +124,7 @@ export class RegistrarRolComponent implements OnInit {
           this.cargarRoles();
         },
         error: (err) => {
-          this.toastService.showError('Error al guardar el rol.');
+          this.toastService.showError(mensajeDeError(err, 'Error al guardar el rol.'));
           console.error('Error al guardar el rol:', err);
         }
       });
@@ -145,8 +146,8 @@ export class RegistrarRolComponent implements OnInit {
         this.cargarRoles();
       },
       error: (err) => {
-        const msg = typeof err.error === 'string' ? err.error : 'No se pudo eliminar el rol.';
-        this.toastService.showError(msg);
+        console.error('Error al eliminar el rol:', err);
+        this.toastService.showError(mensajeDeError(err, 'No se pudo eliminar el rol.'));
       }
     });
   }

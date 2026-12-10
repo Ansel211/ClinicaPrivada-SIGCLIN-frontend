@@ -6,6 +6,7 @@ import { PacienteService } from '../../../services/paciente.service';
 import { MedicoService, Medico } from '../../../services/medico.service';
 import { ToastService } from '../../../services/toast.service';
 import { RegexConstants, REGEX_PATTERNS } from '../../../util/constant';
+import { mensajeDeError } from '../../../util/http-error';
 
 @Component({
   selector: 'app-historia-clinica',
@@ -109,7 +110,7 @@ export class HistoriaClinicaComponent implements OnInit {
       },
       error: (err: any) => {
         console.error('Error al guardar historia clínica:', err);
-        this.toastService.show('Error al registrar la consulta médica.', 'danger');
+        this.toastService.show(mensajeDeError(err, 'Error al registrar la consulta médica.'), 'danger');
       }
     });
   }

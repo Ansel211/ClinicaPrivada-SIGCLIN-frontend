@@ -6,6 +6,7 @@ import { PacienteService } from '../../../services/paciente.service';
 import { MedicoService, Medico } from '../../../services/medico.service';
 import { ToastService } from '../../../services/toast.service';
 import { RegexConstants, REGEX_PATTERNS } from '../../../util/constant';
+import { mensajeDeError } from '../../../util/http-error';
 
 interface DetalleRecetaItem {
   medicamento: string;
@@ -134,7 +135,7 @@ export class RecetasComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error al emitir receta:', err);
-        this.toastService.showError('Error al emitir la receta médica.');
+        this.toastService.showError(mensajeDeError(err, 'Error al emitir la receta médica.'));
       }
     });
   }
